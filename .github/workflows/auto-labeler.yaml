@@ -1,9 +1,9 @@
 name: Auto Labeler
 
 on:
-  # pull_request_target so fork PRs get labeled too. Safe here: the
-  # autolabeler reads PR titles and the config, never the PR's code.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  # pull_request, not pull_request_target: fork PRs get a read-only token
+  # and won't be labeled. Label those by hand.
+  pull_request:
     types: [opened, reopened, edited, synchronize]
 
 permissions: {}
